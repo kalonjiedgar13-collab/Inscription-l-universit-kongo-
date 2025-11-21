@@ -1,0 +1,738 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Université Kongo - Plateforme d'Inscription</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Page 1: Page de garde -->
+    <div class="cover-page" id="page1">
+        <div class="logo">
+            <span>UK</span>
+        </div>
+        <h1 class="main-title">UNIVERSITÉ KONGO</h1>
+        <p class="subtitle">
+            Plateforme Officielle d'Inscription
+        </p>
+        <button class="btn" onclick="showPage('page2')">PRÉSENTATION DE L'UNIVERSITÉ</button>
+        <p class="mention">République Démocratique du Congo - Excellence Académique depuis 1980</p>
+    </div>
+
+    <!-- Page 2: Mini biographie -->
+    <div class="container" id="page2" style="display:none">
+        <div class="header">
+            <h1>HISTORIQUE ET MISSION</h1>
+        </div>
+        <div class="content">
+            <div class="section-title">PRÉSENTATION INSTITUTIONNELLE</div>
+            <p><strong>Création :</strong> Fondée le 22 juillet 1990 sous le nom d'Université du Bas-Zaïre (UNIBAZ) par les Fils et Filles Kongo.</p>
+            <p><strong>Statut :</strong> C'est la première université communautaire de la République Démocratique du Congo.</p>
+            <p><strong>Mission :</strong> Promouvoir la recherche scientifique fondamentale et appliquée, ainsi que former des chercheurs et des cadres de haut niveau pour le développement de la RDC.</p>
+            <p><strong>Sites :</strong> L'université possède des campus à Kisantu et à Mbanza-Ngungu, dans la province du Kongo Central. Elle dispose également de bureaux de représentation à Kinshasa, Matadi, Brazzaville (République du Congo) et Yaoundé (Cameroun).</p>
+            <div class="navigation">
+                <button class="btn" onclick="showPage('page1')">← PAGE PRÉCÉDENTE</button>
+                <button class="btn" onclick="showPage('page3')">OFFRE ACADEMIQUE →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Présentation des facultés -->
+    <div class="container" id="page3" style="display:none">
+        <div class="header">
+            <h1>OFFRE ACADEMIQUE</h1>
+        </div>
+        <div class="content">
+            <div class="section-title">FACULTÉS</div>
+            <div class="subsection-title">Site de Kisantu</div>
+            <ul class="faculty-list">
+                <li>Médecine générale</li>
+                <li>Médecine dentaire</li>
+                <li>Sciences pharmaceutiques</li>
+                <li>Sciences de l'information et de la communication</li>
+                <li>Sciences informatiques</li>
+            </ul>
+            <div class="subsection-title">Site de Mbanza-Ngungu</div>
+            <ul class="faculty-list">
+                <li>Sciences politiques et administratives</li>
+                <li>Relations internationales</li>
+                <li>Architecture</li>
+                <li>Bâtiment et travaux publics</li>
+                <li>Polytechnique</li>
+                <li>Agronomie</li>
+                <li>Droit</li>
+                <li>Sciences économiques</li>
+                <li>Gestion et management</li>
+                <li>Environnement</li>
+                <li>Géologie</li>
+            </ul>
+            <div class="section-title">ÉCOLE DOCTORALE</div>
+            <div class="subsection-title">Master professionnel</div>
+            <ul class="faculty-list">
+                <li>Master professionnel en gestion des ports, aéroports et péage</li>
+                <li>Master professionnel en gestion de projet et travail international</li>
+                <li>Master professionnel en gouvernance et développement</li>
+            </ul>
+            <div class="subsection-title">DEA</div>
+            <ul class="faculty-list">
+                <li>Droit</li>
+                <li>Économie/Gestion</li>
+                <li>Sciences politiques et administratives</li>
+                <li>Sciences de l'information et de la communication</li>
+            </ul>
+            <div class="navigation">
+                <button class="btn" onclick="showPage('page2')">← PAGE PRÉCÉDENTE</button>
+                <button class="btn" onclick="showPage('page4')">FORMULAIRE D'INSCRIPTION →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Formulaire d'inscription -->
+    <div class="container" id="page4" style="display:none">
+        <div class="header">
+            <h1>FORMULAIRE D'INSCRIPTION OFFICIEL</h1>
+        </div>
+        <div class="content">
+            <form onsubmit="event.preventDefault();validateAndSubmit()">
+                <div class="form-section">
+                    <div class="section-title">INFORMATIONS PERSONNELLES</div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="nom" class="required">Nom</label>
+                                <input type="text" id="nom" name="nom" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="prenom" class="required">Prénom(s)</label>
+                                <input type="text" id="prenom" name="prenom" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="date-naissance" class="required">Date de Naissance</label>
+                                <input type="date" id="date-naissance" name="date-naissance" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="lieu-naissance" class="required">Lieu de Naissance</label>
+                                <input type="text" id="lieu-naissance" name="lieu-naissance" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="nationalite" class="required">Nationalité</label>
+                                <input type="text" id="nationalite" name="nationalite" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="sexe" class="required">Sexe</label>
+                                <select id="sexe" name="sexe" required>
+                                    <option value="">Sélectionnez</option>
+                                    <option value="masculin">Masculin</option>
+                                    <option value="feminin">Féminin</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="adresse" class="required">Adresse Complète</label>
+                                <textarea id="adresse" name="adresse" required></textarea>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="telephone" class="required">Téléphone</label>
+                                        <input type="tel" id="telephone" name="telephone" placeholder="08********" required>
+                                    </div>
+                                </div>
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="email" class="required">Email</label>
+                                        <input type="email" id="email" name="email" placeholder="exemple1@gmail.com" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">INFORMATIONS ACADEMIQUES</div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="annee-bac" class="required">Année d'Obtention du Bac</label>
+                                <input type="number" id="annee-bac" name="annee-bac" min="1980" max="2025" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="pourcentage" class="required">Pourcentage obtenu</label>
+                                <input type="number" id="pourcentage" name="pourcentage" step="0.1" min="0" max="100" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="option-premiere" class="required">Première Option</label>
+                                <input type="text" id="option-premiere" name="option-premiere" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="option-deuxieme">Deuxième Option</label>
+                                <input type="text" id="option-deuxieme" name="option-deuxieme">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">DOCUMENTS REQUIS</div>
+                    <div class="documents-section">
+                        <p class="note-italique">Les documents suivants doivent être livrés physiquement avant le test d'admission :</p>
+                        <ul class="documents-list">
+                            <li>Copie certifiée conforme du Baccalauréat ou diplôme équivalent</li>
+                            <li>Copie certifiée conforme du Relevé de Notes</li>
+                            <li>Copie certifiée conforme de l'Acte de Naissance</li>
+                            <li>Copie certifiée conforme de la Carte d'Identité Nationale</li>
+                            <li>Copie certifiée conforme du Certificat de Résidence</li>
+                            <li>4 Photos d'identité récentes (format passeport)</li>
+                            <li>Dossier médical complet (visite médicale)</li>
+                            <li>Quittance de paiement des frais d'inscription</li>
+                        </ul>
+                    </div>
+                    <div class="test-info">
+                        <p class="test-title"><strong>Test d'admission :</strong></p>
+                        <p>Le test est prévu pour le <strong>27 septembre à partir de 8h</strong> à l'Université Kongo aux sites de <strong>Kisantu et Mbanza-Ngungu</strong>.</p>
+                        <p class="test-title"><strong>Frais en rapport avec le test (non remboursables) :</strong></p>
+                        <ul class="test-fees">
+                            <li>Achat formulaire : <strong>15 $US</strong></li>
+                            <li>Frais de participation au test : <strong>10 $US</strong></li>
+                        </ul>
+                        <p>Ces frais sont à payer au compte de L'UNIVERSITÉ KONGO, exclusivement à la RAWBANK.</p>
+                        <p class="bank-info">Numéro de compte CDF 26003-01049368902-22<br>USD 26003-01049368901-25</p>
+                        <p class="bank-note">N.B. Dans les villes et cités où il n'y a pas d'agence RAWBANK, payer à EQUITY BANK ou à la CAMEC.</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="engagement" class="required">
+                            J'atteste que je livrerai physiquement tous les documents requis avant le test d'admission.
+                        </label>
+                        <input type="checkbox" id="engagement" name="engagement" required>
+                        <span class="note-italique">J'accepte les termes et conditions de l'Université Kongo</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">SOUMETTRE LE DOSSIER</button>
+            </form>
+        </div>
+        <div class="footer">
+            <p>Service des Inscriptions - Université Kongo</p>
+            <p>Située dans la province du Kongo Central, sites de Kisantu et Mbanza-Ngungu</p>
+            <p>Téléphone: 0856718995 | Email: kalonjiedgar13@gmail.com</p>
+        </div>
+    </div>
+
+    <!-- Page de confirmation -->
+    <div class="container" id="page5" style="display:none">
+        <div class="header">
+            <h1>CONFIRMATION D'INSCRIPTION</h1>
+        </div>
+        <div class="content">
+            <div class="confirmation-content">
+                <div class="confirmation-icon">✓</div>
+                <h2 class="confirmation-title">INSCRIPTION RÉUSSIE !</h2>
+                <p>Votre pré-inscription à l'Université Kongo a été reçue avec succès.</p>
+                <div class="confirmation-details">
+                    <p><strong>Référence de votre dossier :</strong></p>
+                    <div class="confirmation-code" id="reference-code">UK-XXXXXX</div>
+                    <p><strong>Date de soumission :</strong> <span id="date-soumission"></span></p>
+                    <div class="test-details">
+                        <p class="test-title"><strong>Test d'admission :</strong></p>
+                        <p>27 septembre à partir de 8h aux sites de Kisantu et Mbanza-Ngungu</p>
+                        <div class="fees-summary">
+                            <p class="test-title"><strong>Frais payés :</strong></p>
+                            <ul class="test-fees">
+                                <li>Achat formulaire : 15 $US</li>
+                                <li>Frais de test : 10 $US</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <p class="note-italique">
+                    <strong>IMPORTANT :</strong> Conservez ce code ou faites une capture d'écran. Vous en aurez besoin pour le suivi de votre dossier.
+                </p>
+                <div class="confirmation-buttons">
+                    <button class="btn" onclick="window.print()">IMPRIMER LE REÇU</button>
+                    <button class="btn" onclick="location.reload()">NOUVELLE INSCRIPTION</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <p>Université Kongo - Excellence Académique depuis 1980</p>
+            <p>Province du Kongo Central - Sites de Kisantu et Mbanza-Ngungu</p>
+            <p>Téléphone: 0856718995 | Email: kalonjiedgar13@gmail.com</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html><style>body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.header {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    padding: 25px;
+    text-align: center;
+    color: white;
+}
+
+.header h1 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0;
+    padding: 10px 20px;
+    background-color: #0d2a52;
+    display: inline-block;
+    border-radius: 5px;
+}
+
+.content {
+    padding: 30px;
+}
+
+.section-title {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #1e3c72;
+    color: white;
+    padding: 8px 15px;
+    margin: 20px 0 15px 0;
+    border-radius: 4px;
+}
+
+.subsection-title {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #1e3c72;
+    margin: 15px 0 10px 0;
+    text-decoration: underline;
+}
+
+.faculty-list {
+    list-style-type: none;
+    padding-left: 20px;
+}
+
+.faculty-list li {
+    padding: 5px 0;
+    margin-left: 15px;
+    position: relative;
+}
+
+.faculty-list li:before {
+    content: "•";
+    color: #1e3c72;
+    position: absolute;
+    left: -15px;
+}
+
+.cover-page {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: white;
+}
+
+.logo {
+    width: 120px;
+    height: 120px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    border: 3px solid gold;
+}
+
+.logo span {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #1e3c72;
+}
+
+.main-title {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #0d2a52;
+    padding: 15px 30px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.subtitle {
+    font-style: italic;
+    font-size: 14px;
+    margin-bottom: 30px;
+    max-width: 700px;
+    color: #e6f0ff;
+}
+
+.btn {
+    background: linear-gradient(135deg, #ff8c00 0%, #ffa500 100%);
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    margin: 10px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.mention {
+    position: absolute;
+    bottom: 20px;
+    font-size: 10px;
+    color: #a0c0ff;
+    font-style: italic;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #0d2a52;
+    color: white;
+    font-style: italic;
+    font-size: 11px;
+}
+
+.form-section {
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 20px;
+}
+
+.form-section:last-child {
+    border-bottom: none;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -10px;
+}
+
+.form-col {
+    flex: 1;
+    min-width: 300px;
+    padding: 0 10px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.required::after {
+    content: " *";
+    color: red;
+}
+
+.documents-section {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.documents-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.documents-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #ddd;
+}
+
+.documents-list li:last-child {
+    border-bottom: none;
+}
+
+.documents-list li::before {
+    content: "✓ ";
+    color: green;
+    font-weight: bold;
+}
+
+.note-italique {
+    font-style: italic;
+    color: #666;
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+    gap: 20px;
+}
+
+.confirmation-content {
+    text-align: center;
+    padding: 40px;
+}
+
+.confirmation-icon {
+    font-size: 48px;
+    color: #28a745;
+    margin: 20px 0;
+}
+
+.confirmation-title {
+    font-size: 20px;
+    color: #1e3c72;
+    margin-bottom: 15px;
+}
+
+.confirmation-details {
+    background: #e6f0ff;
+    border-left: 4px solid #1e3c72;
+    padding: 15px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.confirmation-code {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1e3c72;
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border: 2px dashed #1e3c72;
+    border-radius: 8px;
+}
+
+.confirmation-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 30px auto 0;
+    width: 250px;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(135deg, #0d2a52 0%, #1a3a7a 100%);
+    transform: translateY(-2px);
+}
+
+.test-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e6f0ff;
+    border-left: 4px solid #1e3c72;
+    border-radius: 4px;
+}
+
+.test-title {
+    font-weight: bold;
+    margin: 5px 0;
+    color: #1e3c72;
+}
+
+.test-fees {
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+.test-fees li {
+    margin: 3px 0;
+    color: #1e3c72;
+}
+
+.bank-info {
+    font-size: 11px;
+    margin: 5px 0;
+    font-weight: bold;
+    color: #0d2a52;
+}
+
+.bank-note {
+    font-size: 11px;
+    margin: 5px 0;
+    font-style: italic;
+    color: #666;
+}
+
+.test-details {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e6f0ff;
+    border-left: 4px solid #1e3c72;
+    border-radius: 4px;
+}
+
+.fees-summary {
+    margin-top: 15px;
+    padding: 10px;
+    background: #d4edda;
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    .form-col {
+        min-width: 100%;
+    }
+    .navigation {
+        flex-direction: column;
+        align-items: center;
+    }
+    .btn {
+        width: 80%;
+    }
+}</style><script>function showPage(pageId) {
+    // Cacher toutes les pages
+    document.querySelectorAll('.container, .cover-page').forEach(page => {
+        page.style.display = 'none';
+    });
+    document.getElementById('page1').style.display = 'none';
+    
+    // Afficher la page demandée
+    document.getElementById(pageId).style.display = 'block';
+    window.scrollTo(0, 0);
+}
+
+function validateAndSubmit() {
+    const nom = document.getElementById('nom').value.trim();
+    const prenom = document.getElementById('prenom').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const engagement = document.getElementById('engagement').checked;
+    
+    if (!nom || !prenom || !email) {
+        alert('Veuillez remplir tous les champs obligatoires');
+        return;
+    }
+    
+    if (!engagement) {
+        alert('Veuillez accepter les termes et conditions');
+        return;
+    }
+    
+    // Générer un code unique
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let code = 'UK-';
+    for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    
+    // Afficher la date actuelle
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('fr-FR', {year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'});
+    
+    // Mettre à jour la page de confirmation
+    document.getElementById('reference-code').textContent = code;
+    document.getElementById('date-soumission').textContent = dateStr;
+    
+    // Montrer la page de confirmation
+    document.getElementById('page4').style.display = 'none';
+    document.getElementById('page5').style.display = 'block';
+    
+    // Scroll vers le haut
+    window.scrollTo(0, 0);
+}</script>
